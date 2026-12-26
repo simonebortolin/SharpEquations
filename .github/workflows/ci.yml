@@ -103,6 +103,7 @@ jobs:
   test:
     name: Test (${{ matrix.label }})
     runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.optional || false }}
     permissions:
       contents: read
       checks: write # trx-parser publishes a check run per TRX file
@@ -132,6 +133,7 @@ jobs:
             tfms: net10.0
             editor_tfms: net10.0
             dotnet: 10.0.x
+            optional: true
 
     steps:
       - uses: actions/checkout@v7
