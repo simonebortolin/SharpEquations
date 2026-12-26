@@ -128,7 +128,7 @@ jobs:
             dotnet: 10.0.x
           - rid: osx-arm64
             label: macOS arm64
-            os: macos-latest
+            os: xcode-27
             tfms: net10.0
             editor_tfms: net10.0
             dotnet: 10.0.x
