@@ -32,6 +32,16 @@
         "AngouriMath"
       ],
       "allowedVersions": "<2.8"
+    },
+    {
+      "description": "The AOT compiler of .NET 10 for WebAssembly crashes on later versions (web demo)",
+      "matchPackageNames": ["SkiaSharp", "SkiaSharp.**"],
+      "allowedVersions": "<4.157"
+    },
+    {
+      "description": "The AOT compiler of .NET 10 for WebAssembly crashes on later versions (web demo)",
+      "matchPackageNames": ["HarfBuzzSharp", "HarfBuzzSharp.**"],
+      "allowedVersions": "<14.4.0.200"
     }
   ]
 }
