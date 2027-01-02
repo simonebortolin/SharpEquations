@@ -1,14 +1,13 @@
 name: Web demo
 
 # The equation editor on WebAssembly (samples/SharpEquations.Avalonia.Browser.Demo), and the math tools under math/
-# (samples/SharpEquations.Avalonia.Browser.MathTools.Demo): built on every pull request,
+# (samples/SharpEquations.Avalonia.Browser.MathTools.Demo):
 # published to GitHub Pages from main, or from any branch when the workflow is run by hand (Settings → Pages → Source:
 # GitHub Actions; a branch other than main must be allowed in Settings → Environments → github-pages).
 on:
   push:
     branches:
       - main
-  pull_request:
   workflow_dispatch:
 
 permissions:

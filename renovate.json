@@ -8,6 +8,40 @@
       "matchManagers": ["nuget"],
       "groupName": "dotnet dependencies",
       "groupSlug": "dotnet"
+    },
+    {
+      "description": "Stay on the .NET 10 (LTS) servicing line",
+      "matchPackageNames": [
+        "Microsoft.Extensions.**",
+        "Microsoft.SourceLink.**",
+        "System.Text.Json",
+        "dotnet-sdk"
+      ],
+      "allowedVersions": "<11"
+    },
+    {
+      "description": "Generators must not be built against a newer Roslyn than the compiler that loads them",
+      "matchPackageNames": [
+        "Microsoft.CodeAnalysis.CSharp"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "From 2.8 e^x=5 is solved with the complex periodic solutions, which the math tools do not read yet",
+      "matchPackageNames": [
+        "AngouriMath"
+      ],
+      "allowedVersions": "<2.8"
+    },
+    {
+      "description": "The AOT compiler of .NET 10 for WebAssembly crashes on later versions (web demo)",
+      "matchPackageNames": ["SkiaSharp", "SkiaSharp.**"],
+      "allowedVersions": "<4.157"
+    },
+    {
+      "description": "The AOT compiler of .NET 10 for WebAssembly crashes on later versions (web demo)",
+      "matchPackageNames": ["HarfBuzzSharp", "HarfBuzzSharp.**"],
+      "allowedVersions": "<14.4.0.200"
     }
   ]
 }

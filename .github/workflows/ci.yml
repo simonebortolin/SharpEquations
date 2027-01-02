@@ -103,7 +103,6 @@ jobs:
   test:
     name: Test (${{ matrix.label }})
     runs-on: ${{ matrix.os }}
-    continue-on-error: ${{ matrix.optional || false }}
     permissions:
       contents: read
       checks: write # trx-parser publishes a check run per TRX file
@@ -127,15 +126,8 @@ jobs:
             tfms: net10.0 net481
             editor_tfms: net10.0
             dotnet: 10.0.x
-          - rid: osx-arm64
-            label: macOS arm64
-            os: xcode-27
-            tfms: net10.0
-            editor_tfms: net10.0
-            dotnet: 10.0.x
-            optional: true
 
-    steps:
+    steps: &test-steps
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
@@ -236,6 +228,26 @@ jobs:
           TRX_PATH: ${{ github.workspace }}/TestResults
           REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPORT_PREFIX: ${{ matrix.label }}
+
+  # Not in the matrix above, and no job needs it: when GitHub has no macOS runner to assign, the job is cancelled, which
+  # continue-on-error does not cover, and Pack and Release would be skipped.
+  test-macos:
+    name: Test (${{ matrix.label }})
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      checks: write
+    strategy:
+      matrix:
+        include:
+          - rid: osx-arm64
+            label: macOS arm64
+            os: xcode-27
+            tfms: net10.0
+            editor_tfms: net10.0
+            dotnet: 10.0.x
+
+    steps: *test-steps
 
   pack:
     name: Pack NuGet
