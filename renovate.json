@@ -41,7 +41,7 @@
     {
       "description": "The AOT compiler of .NET 10 for WebAssembly crashes on later versions (web demo)",
       "matchPackageNames": ["HarfBuzzSharp", "HarfBuzzSharp.**"],
-      "allowedVersions": "<14.4.0.200"
+      "allowedVersions": "(,14.4.0.200)"
     }
   ]
 }
